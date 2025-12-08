@@ -1,6 +1,6 @@
 import express from "express"
 import adminAuth from "../middleware/admin/authMiddleware.js";
-import { sendEmailVerification, register, login, emailVerification, addCard, sendEmailResetPassword, resetPassword } from "../controllers/main/Auth.js";
+import { sendEmailVerification, register, login, emailVerification, addCard, sendEmailResetPassword, resetPassword, exchangeToken } from "../controllers/main/Auth.js";
 import FileUpload from "../services/FileUpload.js";
 import { createCard, getCardDetails } from "../controllers/admin/Card.js";
 import { addAdminTopup, getAllRedeem, getAllTransaction, redeemStatusUpdate, getTransactionSettings, updateTransactionSettings, get_wallet, add_redeem_transaction, addTransaction } from "../controllers/admin/Transaction.js";
@@ -20,6 +20,7 @@ const upload = multer({ storage: storage });
 
 router.post("/register", upload.single("attachment"),  register)
 router.post("/login", login)
+router.post("/exchange-token", exchangeToken); // NEW
 router.post("/send-email-verification", sendEmailVerification)
 router.post("/email-verification", emailVerification)
 router.post("/send_email_reset_password", sendEmailResetPassword)
